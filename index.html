@@ -6,31 +6,199 @@
 
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
   
+  <!-- Preset Google Font Files -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- The 1st Font -- Fraunces -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <!-- The 2nd Font -- Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
   <title>Frontend Mentor | Product preview card component</title>
 
   <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
+    /* {
+      font-family: "Montserrat", sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 500 700;
+      font-style: normal;
+
+      font-family: "Fraunces", serif;
+      font-optical-sizing: auto;
+      font-weight: 700;
+      font-style: normal;
+      font-variation-settings:
+        "SOFT" 0,
+        "WONK" 0;
+    } */
+
+    html {
+      font-size: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      min-width: 100vw;
+      background-color: #f2eae2;
+    }
+
+    main {
+      width: 25rem;
+      overflow: hidden;
+      /* height: calc(750 / 14 * 1rem); */
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      border-radius: calc(8 / 14 * 1rem);
+
+      & .img {
+  
+        & img {
+          width: 100%;
+          height: 100%;
+          display: block;
+        }
+      }
+
+      & .content {
+        padding: calc(32 / 14 * 1rem);
+        
+        & .title-desc {
+          display: grid;
+          grid-template-rows: auto auto auto;
+          grid-template-columns: 1fr;
+          gap: calc(24 / 14 * 1rem);
+
+          & .sub-title {
+            color: hsl(228, 12%, 48%);
+            line-height: 120%;
+            font-size: calc(12 / 14 * 1rem);
+            letter-spacing: calc(5 / 14 * 1rem);
+            font-family: "Montserrat", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+          }
+
+          & .title {
+            color: hsl(212, 21%, 14%);
+            font-family: "Fraunces", serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+            font-variation-settings: "SOFT" 0, "WONK" 0; 
+            font-size: calc(32 / 14 * 1rem);
+            line-height: 100%;
+          }
+
+          & .desc {
+            color: hsl(228, 12%, 48%);
+            font-family: "Montserrat", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+            line-height: 160%;
+            font-size: 1rem;                   
+          }
+        }
+
+        & .price {
+          margin: calc(24 / 14 * 1rem) 0;
+          display: flex;
+
+          & .discount {
+            margin-right: calc(16 / 14 * 1rem);
+            color: hsl(158, 36%, 37%);
+            font-family: "Fraunces", serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+            font-variation-settings: "SOFT" 0, "WONK" 0; 
+            font-size: calc(32 / 14 * 1rem);
+            line-height: 100%;
+          }
+
+          & .pre-discount {
+            text-decoration: line-through;
+            align-self: center;
+            color: hsl(228, 12%, 48%);
+            font-family: "Montserrat", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+            font-size: calc(13 / 14 * 1rem);
+            line-height: 120%;
+          }
+        }
+
+        & .cart-block {
+          width: 100%;
+          box-sizing: border-box;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: hsl(158, 36%, 37%);
+          color: hsl(0, 0%, 100%);
+          border-radius: calc(8 / 14 * 1rem);
+          padding: calc(16 / 14 * 1rem) calc(32 / 14 * 1rem);
+
+          & img {
+            color: #fff;
+            width: calc(18 / 14 * 1rem);
+            height: calc(18 / 14 * 1rem);
+          }
+
+          & .cart-text {
+            font-size: 1rem;
+            line-height: 110%;
+            font-family: "Montserrat", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+            margin-left: calc(8 / 14 * 1rem);
+          }
+        }
+      }
+    }
+
   </style>
 </head>
 <body>
 
-  Perfume
-
-  Gabrielle Essence Eau De Parfum
-
-  A floral, solar and voluptuous interpretation composed by Olivier Polge, 
-  Perfumer-Creator for the House of CHANEL.
-
-  $149.99
-  $169.99
-
-  Add to Cart
+  <main>
+    <div class="img">
+      <img src="./images/image-product-mobile.jpg" alt="Chanel-Image">
+    </div>
+    <div class="content">
+      <div class="title-desc">
+        <div class="sub-title">Perfume</div>
+        <div class="title">Gabrielle Essence Eau De Parfum</div>
+        <div class="desc">
+          A floral, solar and voluptuous interpretation composed by Olivier Polge, 
+          Perfumer-Creator for the House of CHANEL.
+        </div>
+      </div>
+      <div class="price">
+        <div class="discount">$149.99</div>
+        <div class="pre-discount">$169.99</div>
+      </div>
+      <div class="cart-block">
+        <img src="./images/icon-cart.svg" alt="cart-icon">
+        <div class="cart-text">Add to Cart</div>
+      </div>
+    </div> 
+  </main>
   
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
 </body>
 </html>
