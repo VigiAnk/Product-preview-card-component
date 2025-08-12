@@ -172,6 +172,18 @@
       }
     }
 
+    /* For Tablet and Desktop Screens */
+    @media (min-width: 600px) {
+      main {
+        flex-direction: row;
+        & .content {
+          & .price {
+            margin: calc(32 / 14 * 1rem) 0;
+          }
+        }
+      }
+    } 
+
   </style>
 </head>
 <body>
